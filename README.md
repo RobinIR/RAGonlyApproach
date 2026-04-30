@@ -1,0 +1,1 @@
+This is a flask app for RAG approach using Neo4j Database.
