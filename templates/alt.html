@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Neo4j RAG Chat</title>
+</head>
+<body>
+    <h2>📄 Upload Document</h2>
+
+    <input type="file" id="file"/>
+    <button onclick="upload()">Upload</button>
+
+    <h2>💬 Chat</h2>
+    <input type="text" id="question" placeholder="Ask something..." />
+    <button onclick="ask()">Ask</button>
+
+    <pre id="output"></pre>
+
+<script>
+async function upload() {
+    try {
+        let file = document.getElementById("file").files[0];
+
+        let formData = new FormData();
+        formData.append("file", file);
+
+        let res = await fetch("/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        let data = await res.json();
+        document.getElementById("output").innerText =
+            data.message || data.error;
+
+    } catch (err) {
+        document.getElementById("output").innerText = "Upload failed";
+    }
+}
+
+
+async function ask() {
+    try {
+        let q = document.getElementById("question").value;
+
+        let res = await fetch("/chat", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({question: q})
+        });
+
+        let text = await res.text();
+
+        try {
+            let data = JSON.parse(text);
+            document.getElementById("output").innerText =
+                data.answer || data.error;
+        } catch {
+            document.getElementById("output").innerText =
+                "Server returned non-JSON response:\n" + text;
+        }
+
+    } catch (err) {
+        document.getElementById("output").innerText = "Chat failed";
+    }
+}
+</script>
+
+</body>
+</html>

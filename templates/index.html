@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo4j RAG Chat</title>
+  <link rel="stylesheet" href="../static/css/styles.css" /> 
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+      </svg>
+    </div>
+    <div>
+      <div class="app-name">Neo4j RAG Chat</div>
+      <div class="app-sub">Graph-powered document Q&amp;A</div>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>Ready
+    </div>
+  </div>
+
+  <!-- Upload card -->
+  <div class="card">
+    <div class="section-label">Document</div>
+
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="drop-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+      </div>
+      <div class="drop-text">Drop a PDF here, or click to browse</div>
+      <div class="drop-sub">PDF files only — graph is built automatically on upload</div>
+    </div>
+
+    <input type="file" id="fileInput" accept=".pdf" />
+
+    <div class="upload-row">
+      <div class="chosen-file" id="chosenFile">No file selected</div>
+      <button class="btn-upload" id="uploadBtn" disabled onclick="doUpload()">Upload</button>
+    </div>
+
+    <div class="upload-badge hidden" id="uploadStatus"></div>
+  </div>
+
+  <!-- Chat card -->
+  <div class="card">
+    <div class="section-label">Conversation</div>
+
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-empty" id="chatEmpty">
+        <svg viewBox="0 0 24 24">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+        </svg>
+        Upload a document, then start asking questions
+      </div>
+    </div>
+
+    <div class="chat-input-row">
+      <textarea
+        class="chat-input"
+        id="chatInput"
+        rows="1"
+        placeholder="Ask something about your document…"
+        onkeydown="handleKey(event)"
+      ></textarea>
+      <button class="btn-send" id="sendBtn" onclick="doAsk()">
+        <svg viewBox="0 0 24 24">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script src="../static/js/scripts.js"></script>
+
+</body>
+</html>
